@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 // 없는 주소로 들어왔을 때 보이는 화면 (응답 코드는 404 그대로, 검색 제외는 Next가 자동으로 붙임)
 export const metadata: Metadata = {
     title: "페이지를 찾을 수 없습니다 | ASB Squash",
+    // 사이트 전체의 "index, follow"를 이 화면에서만 덮어씀
+    robots: { index: false, follow: true },
 };
 
 const outline =
