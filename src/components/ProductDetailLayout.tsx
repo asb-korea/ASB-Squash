@@ -23,11 +23,11 @@ export function ProductDetailLayout({ product }: { product: ProductData }) {
 
     return (
         <div className="bg-white min-h-screen pt-20">
-            <main className="container mx-auto px-4 py-10 space-y-12 max-w-5xl">
+            <main className="container mx-auto px-4 py-10 space-y-12 max-w-7xl">
                 {/* Top Section: Hero Split */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     {/* Left: Main Image */}
-                    <div className="min-h-full">
+                    <div className="lg:col-span-2 min-h-full">
                         <div className="relative w-full h-full bg-gray-100">
                             <img
                                 src={currentImage}

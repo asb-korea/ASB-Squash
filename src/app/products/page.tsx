@@ -27,7 +27,7 @@ const PRODUCT_ITEMS = [
     {
         title: "ASB GlassCourt",
         subtitle: "",
-        description: "국제 대회와 중계에 최적화된 프리미엄 글라스 코트 ASB ShowGlassCourt는 세계 정상급 선수들이 참가하는 주요 국제 투어와 PSA 대회를 위해 설계되었습니다. 이 코트는 커먼웰스 게임과 같은 대형 이벤트의 핵심 시설로 활용되며, 특히 가변식 사이드 월 기술을 통해 단식 경기를 위한 공간을 즉시 복식 코트로 전환할 수 있는 독보적인 유연성을 자랑합니다.",
+        description: "국제 대회와 중계에 최적화된 프리미엄 글라스 코트 GlassCourt는 세계 정상급 선수들이 참가하는 주요 국제 투어와 PSA 대회를 위해 설계되었습니다. 이 코트는 커먼웰스 게임과 같은 대형 이벤트의 핵심 시설로 활용되며, 특히 가변식 사이드 월 기술을 통해 단식 경기를 위한 공간을 즉시 복식 코트로 전환할 수 있는 독보적인 유연성을 자랑합니다.",
         image: "/GlassCourt/228.jpg"
     },
     {
@@ -85,10 +85,10 @@ export default function ProductsPage() {
             <div className="container mx-auto px-4 py-24 space-y-24">
                 <div className="mb-16">
                     <h1 className="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 break-keep">
-                        ASBSQUASH의 <span className="text-[#C62828]">기술 혁신</span> 제품군
+                        ASB Squash의 <span className="text-[#C62828]">기술 혁신</span> 제품군
                     </h1>
                     <p className="text-xl text-slate-600 max-w-4xl leading-relaxed font-medium break-keep">
-                        쇼글라스코트(ShowGlassCourt)부터 가변형 벽체(Movable SideWall)까지, 에이에스비스쿼시(asb스쿼시)는 지난 수십 년간 스쿼시 코트의 새로운 기준을 제시해 왔습니다. 세계 스쿼시 연맹(WSF)과 프로스쿼시연맹(PSA)의 엄격한 기준을 충족하는 최첨단 시스템을 만나보십시오.
+                        GlassCourt부터 가변형 벽체(Movable SideWall)까지, ASB Squash는 지난 수십 년간 스쿼시 코트의 새로운 기준을 제시해 왔습니다. 세계 스쿼시 연맹(WSF)과 프로스쿼시연맹(PSA)의 엄격한 기준을 충족하는 최첨단 시스템을 만나보십시오.
                     </p>
                 </div>
                 {PRODUCT_ITEMS.map((product, index) => (

@@ -106,7 +106,7 @@ export default function TechnologyPage() {
                         스쿼시 코트 시공의 <span className="text-[#C62828]">기술 표준</span>
                     </h1>
                     <p className="text-xl text-slate-600 max-w-4xl leading-relaxed font-medium break-keep">
-                        에이에스비스쿼시(asb스쿼시)는 단순한 물리적 공간을 넘어, 선수가 자신의 한계에 도전하고 팬들이 최고의 전율을 경험할 수 있는 진보적인 경기 환경을 설계합니다. 실리카 샌드 충진 시스템부터 전동식 가변 벽체까지, ASBSQUASH가 전 세계 스쿼시 코트 제작 시장의 70% 이상을 점유하고 있는 이유, 그 핵심 기술을 공개합니다.
+                        ASB Squash는 단순한 물리적 공간을 넘어, 선수가 자신의 한계에 도전하고 팬들이 최고의 전율을 경험할 수 있는 진보적인 경기 환경을 설계합니다. 실리카 샌드 충진 시스템부터 전동식 가변 벽체까지, ASB Squash가 전 세계 스쿼시 코트 제작 시장의 70% 이상을 점유하고 있는 이유, 그 핵심 기술을 공개합니다.
                     </p>
                 </div>
             </div>
