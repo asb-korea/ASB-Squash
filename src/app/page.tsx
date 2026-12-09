@@ -51,7 +51,7 @@ export default function Home() {
 
 
       {/* 2. THE STANDARD (STATS) */}
-      <StatsSection backgroundImage="/athlete_wide.png" />
+      <StatsSection backgroundImage="/athlete_wide.jpg" />
 
       {/* 3. PRODUCT GATEWAY */}
       <section className="py-24 bg-slate-50">
