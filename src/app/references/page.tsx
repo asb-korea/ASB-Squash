@@ -23,7 +23,7 @@ export default function ReferencesPage() {
             <div className="w-full relative">
                 <div className="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-white to-transparent pointer-events-none" />
                 <img
-                    src="/asbsquashmap.png"
+                    src="/asbsquashmap.jpg"
                     alt="ASB Squash Global Project Map"
                     className="w-full h-auto object-cover"
                 />
