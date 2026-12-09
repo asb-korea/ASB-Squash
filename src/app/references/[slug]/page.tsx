@@ -14,6 +14,8 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
         : `시공 사례: ${project.title} - ${project.location}`;
 
     const title = `${project.title} | ASB Squash 시공 실적`
+    // 사진 대신 로고(SVG)를 쓰는 사례는 카카오톡 등에서 미리보기가 안 나와서 PNG 로고로 바꿔 보냅니다.
+    const shareImage = project.image.endsWith(".svg") ? "/ASB-1024x1024.png" : project.image
 
     return {
         title,
@@ -23,7 +25,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
             title,
             description: description,
             url: `https://www.asbsquash.co.kr/references/${project.slug}`,
-            images: [project.image],
+            images: [shareImage],
         },
     }
 }

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     title: "ASB Squash 기업 소개",
     description: "브랜드 철학 및 연혁 소개",
     url: "https://www.asbsquash.co.kr/company",
+    images: ["/ASB-1024x1024.png"],
   },
 };
 

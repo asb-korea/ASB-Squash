@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     title: "ASB Squash 제품 소개",
     description: "ASB Squash 글로벌 표준 코트 라인업",
     url: "https://www.asbsquash.co.kr/products",
+    images: ["/ASB-1024x1024.png"],
   },
 };
 

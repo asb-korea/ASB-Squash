@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     title: "ASB Squash 시공 실적",
     description: "국내외 주요 경기장 및 대회 공식 코트 실적",
     url: "https://www.asbsquash.co.kr/references",
+    images: ["/ASB-1024x1024.png"],
   },
 };
 
