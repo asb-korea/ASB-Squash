@@ -47,36 +47,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
             changeFrequency: 'yearly',
             priority: 0.5,
         },
-        {
-            url: `${baseUrl}/courts`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-        {
-            url: `${baseUrl}/glassfloor`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-        {
-            url: `${baseUrl}/outdoor`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-        {
-            url: `${baseUrl}/partnership`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.5,
-        },
-        {
-            url: `${baseUrl}/vr-tour`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.6,
-        },
     ];
 
     const referenceRoutes: MetadataRoute.Sitemap = REFERENCES.map((project) => ({
@@ -86,5 +56,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.7,
     }));
 
-    return [...staticRoutes, ...referenceRoutes];
+    // 제품 상세 페이지 (app/products/[slug]/page.tsx 의 제품)
+    const productRoutes: MetadataRoute.Sitemap = [
+        "asb-system40",
+        "asb-system100",
+        "asb-glasscourt",
+        "asb-gamecourt",
+        "asb-outdoorsquashcourt",
+        "asb-rainbowcourt",
+    ].map((slug) => ({
+        url: `${baseUrl}/products/${slug}`,
+        lastModified: new Date(),
+        changeFrequency: 'monthly',
+        priority: 0.7,
+    }));
+
+    return [...staticRoutes, ...productRoutes, ...referenceRoutes];
 }

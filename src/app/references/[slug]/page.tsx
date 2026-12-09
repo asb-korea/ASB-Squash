@@ -13,10 +13,14 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
         ? project.description[0].substring(0, 150) + "..." 
         : `시공 사례: ${project.title} - ${project.location}`;
 
+    const title = `${project.title} | ASB Squash 시공 실적`
+
     return {
+        title,
         description: description,
+        alternates: { canonical: `/references/${project.slug}` },
         openGraph: {
-            title: "ASB Squash",
+            title,
             description: description,
             url: `https://www.asbsquash.co.kr/references/${project.slug}`,
             images: [project.image],
