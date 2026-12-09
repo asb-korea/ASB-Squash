@@ -153,9 +153,7 @@ export const REFERENCES: ProjectReference[] = [
             "/projects/yolo-tallinn/1085.jpg",
             "/projects/yolo-tallinn/1087.jpg",
             "/projects/yolo-tallinn/1082.jpg",
-            "/projects/yolo-tallinn/1093.jpg",
-            "/projects/yolo-tallinn/1091.jpg",
-            "/projects/yolo-tallinn/1092.jpg"
+            "/projects/yolo-tallinn/1093.jpg"
         ],
         subtitle: "You Only Live Once!",
         description: [

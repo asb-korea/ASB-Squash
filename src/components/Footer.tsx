@@ -28,7 +28,7 @@ export function Footer() {
                     {/* Right Side: Copyright */}
                     <div className="flex flex-col items-start md:items-end gap-3 md:gap-4 mt-4 md:mt-0">
                         <div className="text-[10px] text-slate-400 font-semibold tracking-widest uppercase mt-4 md:mt-1 whitespace-nowrap" suppressHydrationWarning>
-                            © {new Date().getFullYear()} ASBSQUASH CO.,LTD. ALL RIGHTS RESERVED.
+                            © {new Date().getFullYear()} ASB SQUASH CO.,LTD. ALL RIGHTS RESERVED.
                         </div>
                     </div>
 

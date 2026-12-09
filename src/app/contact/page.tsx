@@ -159,7 +159,7 @@ export default function ContactPage() {
                                                     <option value="Purchase">구매</option>
                                                     <option value="Technical">기술</option>
                                                     <option value="Support">고객지원</option>
-                                                    <option value="Partnership">파트너쉽</option>
+                                                    <option value="Partnership">파트너십</option>
                                                     <option value="Other">기타</option>
                                                 </select>
                                                 <div className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2">

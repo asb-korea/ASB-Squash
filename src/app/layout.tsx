@@ -8,12 +8,10 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.asbsquash.co.kr"),
-  title: "ASB Squash",
-  description: "세계 No.1 ASB 스쿼시 코트(ASBSQUASH) 공식 한국 서비스. 1976년부터 이어진 에이에스비스쿼시의 혁신 기술로 쇼글라스코트, 가변형 벽체, 시스템 코트 등 독보적인 경기 환경을 제공합니다.",
+  title: "ASB Squash 공식 홈페이지 | 세계 No.1 스쿼시 코트 솔루션",
+  description: "ASB Squash 한국 공식 서비스. 1976년부터 이어진 글로벌 기술력으로 GlassCourt, 가변형 벽체, 시스템 코트 등 최첨단 스쿼시 경기장 설계를 제공합니다.",
   keywords: [
-    "ASBSQUASH",
-    "asb스쿼시",
-    "에이에스비스쿼시",
+    "ASB Squash",
     "squash",
     "스쿼시",
     "스쿼시코트",
@@ -28,8 +26,8 @@ export const metadata: Metadata = {
     "스포츠 바닥재"
   ],
   openGraph: {
-    title: "ASBSQUASH - 글로벌 No.1 스쿼시 코트 및 경기장 솔루션",
-    description: "전 세계 스쿼시 코트의 표준, ASBSQUASH. 프리미엄 쇼글라스코트와 시스템 코트의 정점에 서 있는 에이에스비스쿼시를 경험하세요.",
+    title: "ASB Squash - 글로벌 No.1 스쿼시 코트 및 경기장 솔루션",
+    description: "전 세계 스쿼시 코트의 표준, ASB Squash. 프리미엄 GlassCourt와 시스템 코트의 정점에 서 있는 ASB Squash를 경험하세요.",
     url: "https://www.asbsquash.co.kr",
     siteName: "ASB Squash Courts",
     images: [
@@ -64,7 +62,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://www.asbsquash.co.kr",
+    canonical: "https://www.asbsquash.co.kr/",
   },
   icons: {
     icon: [
@@ -97,7 +95,7 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              "name": "ASBSQUASH",
+              "name": "ASB Squash",
               "url": "https://www.asbsquash.co.kr",
               "potentialAction": {
                 "@type": "SearchAction",
@@ -113,7 +111,7 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              "name": "ASBSQUASH (에이에스비스쿼시)",
+              "name": "ASB Squash",
               "url": "https://www.asbsquash.co.kr",
               "logo": "https://www.asbsquash.co.kr/ASB-1024x1024.png",
               "contactPoint": {
