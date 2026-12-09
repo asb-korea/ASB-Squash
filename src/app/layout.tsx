@@ -55,12 +55,7 @@ export const metadata: Metadata = {
       follow: true,
     },
   },
-  verification: {
-    google: "google-site-verification=YOUR_GOOGLE_VERIFICATION_CODE",
-    other: {
-      "naver-site-verification": "YOUR_NAVER_VERIFICATION_CODE",
-    },
-  },
+  // 홈페이지 자신의 대표 주소. 다른 페이지는 각자 자기 주소를 따로 적어야 합니다(안 적으면 홈으로 잘못 알려짐).
   alternates: {
     canonical: "https://www.asbsquash.co.kr/",
   },

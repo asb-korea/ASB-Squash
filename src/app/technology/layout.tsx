@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     title: "ASB Squash 핵심 기술",
     description: "스쿼시 코트 엔지니어링의 정수",
     url: "https://www.asbsquash.co.kr/technology",
+    images: ["/ASB-1024x1024.png"],
   },
 };
 

@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { Hero } from "@/components/Hero"
 import { ProductDetailLayout, ProductData } from "@/components/ProductDetailLayout"
 
@@ -144,6 +145,26 @@ const PRODUCT_DATA: Record<string, ProductData> = {
         features: [],
         details: ["Overview of courts."]
     }
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+    const { slug } = await params;
+    const lowerSlug = slug.toLowerCase();
+    const product = PRODUCT_DATA[lowerSlug];
+    // 등록된 제품이 아닌 주소(그리고 임시 "courts")는 검색에 안 나오게 합니다.
+    if (!product || lowerSlug === "courts") return { robots: { index: false, follow: true } };
+    const title = `${product.title} | ASB Squash 제품`;
+    return {
+        title,
+        description: product.description,
+        alternates: { canonical: `/products/${lowerSlug}` },
+        openGraph: {
+            title,
+            description: product.description,
+            url: `/products/${lowerSlug}`,
+            images: [product.mainImage],
+        },
+    };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
