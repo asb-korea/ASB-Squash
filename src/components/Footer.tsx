@@ -27,6 +27,9 @@ export function Footer() {
 
                     {/* Right Side: Copyright */}
                     <div className="flex flex-col items-start md:items-end gap-3 md:gap-4 mt-4 md:mt-0">
+                        <Link href="/privacy" className="text-xs font-bold text-slate-700 transition-colors hover:text-slate-900">
+                            개인정보처리방침
+                        </Link>
                         <div className="text-[10px] text-slate-400 font-semibold tracking-widest uppercase mt-4 md:mt-1 whitespace-nowrap" suppressHydrationWarning>
                             © {new Date().getFullYear()} ASB SQUASH CO.,LTD. ALL RIGHTS RESERVED.
                         </div>

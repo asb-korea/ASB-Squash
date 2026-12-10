@@ -1,12 +1,15 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { Check, Send } from "lucide-react"
 import { motion } from "framer-motion"
 
 export default function ContactPage() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitStatus, setSubmitStatus] = useState<{ success: boolean; message: string } | null>(null);
+    // 개인정보 수집·이용 안내 펼치기 (내용은 /privacy 와 같이 고칩니다)
+    const [showPrivacy, setShowPrivacy] = useState(false);
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -206,15 +209,47 @@ export default function ContactPage() {
                             </section>
 
                             <div className="space-y-6">
-                                <div className="flex items-start gap-4">
-                                    <div className="relative flex items-center pt-1">
-                                        <input type="checkbox" required id="privacy" className="peer h-4 w-4 cursor-pointer appearance-none border border-slate-200 bg-white checked:bg-slate-900 checked:border-slate-900 transition-all rounded-sm" />
-                                        <Check className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-white opacity-0 peer-checked:opacity-100" size={10} />
+                                <div>
+                                    <div className="flex items-start gap-4">
+                                        <div className="relative flex items-center pt-1">
+                                            <input type="checkbox" required id="privacy" className="peer h-4 w-4 cursor-pointer appearance-none border border-slate-200 bg-white checked:bg-slate-900 checked:border-slate-900 transition-all rounded-sm" />
+                                            <Check className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-white opacity-0 peer-checked:opacity-100" size={10} />
+                                        </div>
+                                        <label htmlFor="privacy" className="text-[10px] text-slate-400 leading-tight select-none cursor-pointer uppercase tracking-wider font-medium">
+                                            [필수] 개인정보 수집 및 이용에 동의합니다. <br />
+                                            <span className="text-[9px] opacity-60">보내주신 정보는 문의 답변을 위한 용도로만 사용됩니다.</span>
+                                        </label>
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowPrivacy((open) => !open)}
+                                            aria-expanded={showPrivacy}
+                                            aria-controls="privacy-details"
+                                            className="shrink-0 text-[10px] font-semibold text-slate-500 underline underline-offset-4 transition-colors hover:text-slate-900"
+                                        >
+                                            {showPrivacy ? '닫기' : '내용 보기'}
+                                        </button>
                                     </div>
-                                    <label htmlFor="privacy" className="text-[10px] text-slate-400 leading-tight select-none cursor-pointer uppercase tracking-wider font-medium">
-                                        [필수] 개인정보 수집 및 이용에 동의합니다. <br />
-                                        <span className="text-[9px] opacity-60">보내주신 정보는 문의 답변을 위한 용도로만 사용됩니다.</span>
-                                    </label>
+                                    {showPrivacy && (
+                                        <div id="privacy-details" className="mt-3 ml-8 space-y-2 break-keep text-xs leading-relaxed text-slate-500">
+                                            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+                                                <dt className="font-semibold text-slate-700">수집 목적</dt>
+                                                <dd>문의 답변과 상담</dd>
+                                                <dt className="font-semibold text-slate-700">필수 항목</dt>
+                                                <dd>성함, 회사명, 이메일 주소, 연락처, 문의 유형, 관심 제품, 상세 내용</dd>
+                                                <dt className="font-semibold text-slate-700">선택 항목</dt>
+                                                <dd>직함</dd>
+                                                <dt className="font-semibold text-slate-700">보유 기간</dt>
+                                                <dd>문의일로부터 1년</dd>
+                                            </dl>
+                                            <p>
+                                                동의하지 않으실 수 있으며, 이 경우 양식으로는 문의를 보낼 수 없습니다. 전화(070-4144-7837)나
+                                                이메일(info@asbsquash.co.kr)로 문의해 주세요.{' '}
+                                                <Link href="/privacy" className="whitespace-nowrap text-slate-900 underline underline-offset-4">
+                                                    개인정보처리방침 보기
+                                                </Link>
+                                            </p>
+                                        </div>
+                                    )}
                                 </div>
 
                                 {submitStatus && (
