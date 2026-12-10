@@ -15,14 +15,14 @@ export default function Home() {
         <p>세계 No.1 ASB Squash 공식 한국 서비스입니다. 1976년부터 이어진 ASB Squash의 혁신 기술로 GlassCourt, 가변형 벽체, 시스템 코트 등 대한민국 스쿼시 경기장의 표준을 제시합니다. 나주스쿼시, 마산스쿼시, 울산스쿼시 등 전국 주요 경기장 시공 실적을 보유한 국내 유일의 전문 솔루션을 확인하십시오.</p>
       </div>
 
-      {/* 1. HERO SECTION - LOCKED */}
+      {/* 1. HERO SECTION - LOCKED (컴퓨터 화면 고정. 휴대폰만 높이를 화면 폭의 56%로 키우고 가운데 기준으로 잘라 보여 줌, 12-10 대표 B안) */}
       <section className="relative w-full bg-slate-900">
         <video
           autoPlay
           muted
           loop
           playsInline
-          className="w-full h-auto"
+          className="w-full h-[56vw] object-cover md:h-auto"
         >
           <source src="/media/homepage_bg23_2.webm" type="video/webm" />
         </video>
@@ -35,12 +35,12 @@ export default function Home() {
             {[
               { src: '/logo/foto_1.png', p: 'p-0' },
               { src: '/logo/foto_2.png', p: 'p-0' },
-              { src: '/logo/WSF.png', p: 'p-10' }, // Final WSF
+              { src: '/logo/WSF.png', p: 'p-[30px] md:p-10' }, // Final WSF
               { src: '/logo/foto_4.png', p: 'p-0' },
               { src: '/logo/foto_3.png', p: 'p-0' }, // Restored 3
-              { src: '/logo/foto_6.png', p: 'p-11' }  // French Logo
+              { src: '/logo/foto_6.png', p: 'p-[30px] md:p-11' }  // French Logo
             ].map((logo, idx) => (
-              <div key={idx} className={`w-[180px] h-[180px] md:w-[200px] md:h-[200px] rounded-full bg-white flex items-center justify-center shadow-lg shrink-0 ${logo.p}`}>
+              <div key={idx} className={`w-[140px] h-[140px] md:w-[200px] md:h-[200px] rounded-full bg-white flex items-center justify-center shadow-lg shrink-0 ${logo.p}`}>
                 <img src={logo.src} alt={`Partner Logo ${idx}`} className={`w-full h-full object-contain ${logo.src.includes('WSF') ? 'scale-100' : 'scale-110'}`} />
               </div>
             ))}

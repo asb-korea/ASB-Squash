@@ -80,7 +80,7 @@ export default function RootLayout({
     <html lang="ko" className="scroll-smooth light" suppressHydrationWarning>
       <body className={`${inter.className} bg-white text-slate-900 break-keep`}>
         <Navbar />
-        <main className="min-h-screen pt-20">
+        <main className="min-h-screen pt-16 md:pt-20">
           {children}
         </main>
         <Footer />

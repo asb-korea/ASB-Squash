@@ -34,9 +34,9 @@ export function Navbar() {
 
     return (
         <nav className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md text-slate-900 border-b border-slate-200">
-            <div className="w-full px-10 h-24 flex items-center justify-between">
+            <div className="w-full px-10 h-16 md:h-24 flex items-center justify-between">
                 <Link href="/" className="flex items-center">
-                    <img src="/logo/logosquashcourt_s.svg" alt="ASB Squash" className="h-[5.4rem] w-auto" />
+                    <img src="/logo/logosquashcourt_s.svg" alt="ASB Squash" className="h-12 md:h-[5.4rem] w-auto" />
                 </Link>
 
                 {/* Desktop Nav */}
