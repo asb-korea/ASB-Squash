@@ -24,7 +24,7 @@ export default function Home() {
           playsInline
           className="w-full h-[56vw] object-cover md:h-auto"
         >
-          <source src="/media/homepage_bg23_2.webm" type="video/webm" />
+          <source src="/media/squash-home-background.mp4" type="video/mp4" />
         </video>
       </section>
 
