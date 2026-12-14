@@ -55,6 +55,12 @@ export const metadata: Metadata = {
       follow: true,
     },
   },
+  // 네이버 서치어드바이저 사이트 소유 확인 (2026-12-14 대표 계정으로 등록). 지우면 네이버 등록이 풀립니다.
+  verification: {
+    other: {
+      "naver-site-verification": "6a9ef442ef54112c41441befe4f9b01385c89dab",
+    },
+  },
   // 홈페이지 자신의 대표 주소. 다른 페이지는 각자 자기 주소를 따로 적어야 합니다(안 적으면 홈으로 잘못 알려짐).
   alternates: {
     canonical: "https://www.asbsquash.co.kr/",
