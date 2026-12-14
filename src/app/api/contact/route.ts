@@ -1,5 +1,8 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { sendMailWithRetry } from '@/lib/sendMailWithRetry';
+
+const FAILURE_MESSAGE = '메시지 전송 중 오류가 발생했습니다. 잠시 후 다시 시도하시거나 전화(070-4144-7837) 또는 이메일(info@asbsquash.co.kr)로 연락해 주세요.';
 
 export async function POST(request: Request) {
     try {
@@ -27,16 +30,11 @@ export async function POST(request: Request) {
                 user: process.env.SMTP_USER,
                 pass: smtpPass,
             },
+            // 서버가 응답하지 않을 때 오래 붙잡혀 있지 않게 한다(다시 보내기 1번을 포함해도 1분 안팎).
+            connectionTimeout: 10_000,
+            greetingTimeout: 10_000,
+            socketTimeout: 20_000,
         });
-
-        // Verify connection configuration
-        try {
-            await transporter.verify();
-            console.log("SMTP Server is ready to take our messages");
-        } catch (verifyError) {
-            console.error("SMTP Verification failed:", verifyError);
-            throw verifyError;
-        }
 
         const mailOptions = {
             from: `"${name}" <${process.env.SMTP_USER}>`, // Sender address (MUST match SMTP_USER for Hiworks)
@@ -75,16 +73,19 @@ export async function POST(request: Request) {
         };
 
         console.log(`Attempting to send email to: ${mailOptions.to} (CC: ${mailOptions.cc})`);
-        await transporter.sendMail(mailOptions);
+        // 로그인은 발송할 때 한 번만 한다. 예전에는 연결 점검(verify)으로 한 번 더 로그인해서 하이웍스가 두 번째 로그인을 거절할 때가 있었다.
+        await sendMailWithRetry(() => transporter.sendMail(mailOptions), {
+            onRetry: (error) => console.warn("Mail send failed, retrying once:", error),
+        });
         console.log("Email sent successfully!");
 
         return NextResponse.json({ success: true, message: 'Email sent successfully' });
 
     } catch (error) {
         console.error('Detailed Email send error:', error);
-        const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+        // 서버 오류 내용은 기록에만 남기고 방문자에게는 연락처를 안내한다.
         return NextResponse.json(
-            { error: `메일 발송 실패: ${errorMessage}` },
+            { error: FAILURE_MESSAGE },
             { status: 500 }
         );
     }

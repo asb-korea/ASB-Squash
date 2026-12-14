@@ -46,7 +46,7 @@ export default function ContactPage() {
             setSubmitStatus({ success: true, message: '감사합니다! 메시지가 성공적으로 전송되었습니다.' });
             (e.target as HTMLFormElement).reset();
         } catch (error) {
-            setSubmitStatus({ success: false, message: '메시지 전송 중 오류가 발생했습니다. 나중에 다시 시도해 주세요.' });
+            setSubmitStatus({ success: false, message: '메시지 전송 중 오류가 발생했습니다. 잠시 후 다시 시도하시거나 전화(070-4144-7837) 또는 이메일(info@asbsquash.co.kr)로 연락해 주세요.' });
         } finally {
             setIsSubmitting(false);
         }
