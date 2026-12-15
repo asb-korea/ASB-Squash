@@ -59,11 +59,11 @@ test("the contact route sends the mail first, then always leaves a copy with the
     assert.match(route, /if \(!mailSent\)[\s\S]*FAILURE_MESSAGE/);
 });
 
-test("the privacy page names the dashboard storage, Singapore and the one-year deletion", () => {
+test("the privacy page names the dashboard storage, Singapore and the three-year deletion", () => {
     const page = read("src/app/privacy/page.tsx");
     assert.match(page, /Databricks, Inc\./);
     assert.match(page, /싱가포르/);
-    assert.match(page, /1년이 지나면 자동으로 삭제/);
+    assert.match(page, /3년이 지나면 자동으로 삭제/);
     assert.match(page, /회사 내부 업무 시스템/);
     assert.doesNotMatch(page, /전달한 뒤 문의 내용은 보관하지 않으며/);
 });
@@ -100,4 +100,14 @@ test("ignores stray spaces or a line break around the Vercel settings", async ()
         delete process.env.DASHBOARD_INQUIRY_URL;
         delete process.env.DASHBOARD_INQUIRY_SECRET;
     }
+});
+
+test("the retention period is 3 years everywhere the visitor reads it (H6, owner decision 12-15)", () => {
+    const privacy = read("src/app/privacy/page.tsx");
+    const contact = read("src/app/contact/page.tsx");
+    assert.match(privacy, /문의일로부터 3년간 보관한 뒤 지체 없이 파기/);
+    assert.match(privacy, /1년에서 3년으로/);
+    assert.match(contact, /<dd>문의일로부터 3년<\/dd>/);
+    assert.doesNotMatch(privacy.replace(/1년에서 3년으로/g, ""), /1년/);
+    assert.doesNotMatch(contact, /1년/);
 });
