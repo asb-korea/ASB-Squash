@@ -11,7 +11,8 @@ export const metadata: Metadata = {
     },
 };
 
-const EFFECTIVE_DATE = "2026년 12월 10일";
+const EFFECTIVE_DATE = "2026년 12월 15일";
+const PREVIOUS_DATE = "2026년 12월 10일";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
     return (
@@ -62,7 +63,8 @@ export default function PrivacyPage() {
                 <Section title="2. 보유 기간과 파기">
                     <p>
                         문의일로부터 1년간 보관한 뒤 지체 없이 파기합니다. 다른 법령에 따라 보관해야 하는 경우에는 그 기간 동안 따로
-                        보관합니다. 전자 파일은 복구할 수 없는 방법으로 지우고, 종이 문서는 분쇄합니다.
+                        보관합니다. 전자 파일은 복구할 수 없는 방법으로 지우고, 종이 문서는 분쇄합니다. 회사 내부 업무 시스템에 보관한
+                        문의 기록은 문의일로부터 1년이 지나면 자동으로 삭제됩니다.
                     </p>
                 </Section>
 
@@ -71,24 +73,44 @@ export default function PrivacyPage() {
                 </Section>
 
                 <Section title="4. 처리 위탁과 국외 이전">
-                    <p className="mb-4">회사는 홈페이지와 이메일 운영을 아래 업체에 맡기고 있습니다.</p>
+                    <p className="mb-4">회사는 홈페이지, 이메일, 회사 내부 업무 시스템의 운영을 아래 업체에 맡기고 있습니다.</p>
                     <Rows
                         rows={[
-                            ["Vercel Inc.", "홈페이지 서버 운영"],
+                            ["Vercel Inc.", "홈페이지와 회사 내부 업무 시스템의 서버 운영"],
+                            ["Databricks, Inc. (Neon)", "회사 내부 업무 시스템의 데이터베이스 운영(문의 기록 보관)"],
                             ["(주)가비아", "회사 이메일(하이웍스) 운영"],
                         ]}
                     />
-                    <p className="mb-4 mt-8">문의 양식의 내용은 회사 메일로 전달되는 과정에서 아래와 같이 국외로 이전됩니다.</p>
+                    <p className="mb-4 mt-8">
+                        문의 양식의 내용은 회사 메일과 회사 내부 업무 시스템으로 전달·보관되는 과정에서 아래와 같이 국외로 이전됩니다.
+                    </p>
                     <Rows
                         rows={[
                             ["이전받는 자", "Vercel Inc. (privacy@vercel.com)"],
-                            ["이전 국가", "미국"],
+                            ["이전 국가", "미국, 싱가포르"],
                             ["이전 시기와 방법", "문의 양식을 보낼 때 인터넷 통신망으로 전송"],
                             ["이전 항목", "문의 양식에 입력한 항목, 접속 기록"],
-                            ["이용 목적과 보유 기간", "문의 내용을 회사 메일로 전달하기 위한 서버 처리. 전달한 뒤 문의 내용은 보관하지 않으며, 접속 기록은 업체 정책에 따른 기간 동안 보관된 뒤 삭제됩니다."],
-                            ["거부 방법", "국외 이전을 원하지 않으시면 문의 양식 대신 전화나 이메일로 문의해 주세요. 이 경우 문의 양식은 이용할 수 없습니다."],
+                            ["이용 목적과 보유 기간", "문의 내용을 회사 메일과 회사 내부 업무 시스템으로 전달하기 위한 서버 처리. Vercel 서버에는 문의 내용을 따로 보관하지 않으며, 접속 기록은 업체 정책에 따른 기간 동안 보관된 뒤 삭제됩니다."],
                         ]}
                     />
+                    <div className="mt-6">
+                        <Rows
+                            rows={[
+                                ["이전받는 자", "Databricks, Inc. (Neon 데이터베이스, privacy@databricks.com)"],
+                                ["이전 국가", "싱가포르"],
+                                ["이전 시기와 방법", "문의 양식을 보낼 때 인터넷 통신망으로 전송"],
+                                ["이전 항목", "문의 양식에 입력한 항목"],
+                                ["이용 목적과 보유 기간", "회사 직원이 문의를 확인하고 답변 여부를 관리하기 위한 보관. 문의일로부터 1년이 지나면 자동으로 삭제됩니다."],
+                            ]}
+                        />
+                    </div>
+                    <div className="mt-6">
+                        <Rows
+                            rows={[
+                                ["거부 방법", "국외 이전을 원하지 않으시면 문의 양식 대신 전화나 이메일로 문의해 주세요. 이 경우 문의 양식은 이용할 수 없습니다."],
+                            ]}
+                        />
+                    </div>
                 </Section>
 
                 <Section title="5. 정보주체의 권리와 행사 방법">
@@ -99,7 +121,7 @@ export default function PrivacyPage() {
                 </Section>
 
                 <Section title="6. 안전성 확보 조치">
-                    <p>홈페이지와 서버 사이의 통신은 암호화(HTTPS)하고, 문의 메일은 업무 담당자만 열람합니다.</p>
+                    <p>홈페이지와 서버 사이의 통신은 암호화(HTTPS)하고, 문의 메일과 회사 내부 업무 시스템의 문의 기록은 로그인한 업무 담당 직원만 열람합니다.</p>
                 </Section>
 
                 <Section title="7. 쿠키">
@@ -130,6 +152,10 @@ export default function PrivacyPage() {
 
                 <Section title="10. 시행일">
                     <p>이 방침은 {EFFECTIVE_DATE}부터 적용됩니다. 내용이 바뀌면 이 페이지로 알립니다.</p>
+                    <p className="mt-3">
+                        바뀐 내용({EFFECTIVE_DATE}): 문의 기록을 회사 내부 업무 시스템에 1년간 보관하는 내용(2항, 4항, 6항)을 더했습니다.
+                        이전 방침은 {PREVIOUS_DATE}부터 적용되었습니다.
+                    </p>
                 </Section>
 
                 <div className="mt-16">
