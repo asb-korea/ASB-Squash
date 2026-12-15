@@ -67,3 +67,37 @@ test("the privacy page names the dashboard storage, Singapore and the one-year d
     assert.match(page, /회사 내부 업무 시스템/);
     assert.doesNotMatch(page, /전달한 뒤 문의 내용은 보관하지 않으며/);
 });
+
+test("cuts every field to the dashboard's limits, without splitting an emoji, so a long form is never refused", async () => {
+    const seen = [];
+    const fetchImpl = async (_url, init) => { seen.push(JSON.parse(init.body)); return new Response("{}", { status: 200 }); };
+    const long = {
+        ...record, name: "가".repeat(79) + "😀😀", company: "c".repeat(500), jobTitle: "j".repeat(500), email: "e".repeat(500),
+        phone: "1".repeat(500), inquiryType: "t".repeat(500), productInterest: "p".repeat(500), message: "a".repeat(4999) + "😀" + "b".repeat(20000),
+    };
+    assert.equal(await recordInquiry(long, { url: "https://d.example/api", secret: "k", fetchImpl, log: quiet }), true);
+    const sent = seen[0];
+    const limits = { name: 80, company: 120, jobTitle: 120, email: 200, phone: 80, inquiryType: 80, productInterest: 120, message: 5000 };
+    for (const [key, max] of Object.entries(limits)) {
+        assert.ok(sent[key].length <= max, `${key} ≤ ${max}`);
+        assert.ok(sent[key].isWellFormed(), `${key} has no half emoji`);
+    }
+    assert.ok(JSON.stringify(sent).length < 20000, "stays under the dashboard's size limit");
+});
+
+test("ignores stray spaces or a line break around the Vercel settings", async () => {
+    const seen = [];
+    const fetchImpl = async (url, init) => { seen.push({ url, key: init.headers["x-asb-inquiry-secret"] }); return new Response("{}", { status: 200 }); };
+    process.env.DASHBOARD_INQUIRY_URL = " https://d.example/api\n";
+    process.env.DASHBOARD_INQUIRY_SECRET = "k1\n";
+    try {
+        assert.equal(await recordInquiry(record, { fetchImpl, log: quiet }), true);
+        assert.deepEqual(seen, [{ url: "https://d.example/api", key: "k1" }]);
+        process.env.DASHBOARD_INQUIRY_SECRET = " \n";
+        assert.equal(await recordInquiry(record, { fetchImpl, log: quiet }), false);
+        assert.equal(seen.length, 1);
+    } finally {
+        delete process.env.DASHBOARD_INQUIRY_URL;
+        delete process.env.DASHBOARD_INQUIRY_SECRET;
+    }
+});
