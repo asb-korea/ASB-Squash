@@ -239,7 +239,7 @@ export default function ContactPage() {
                                                 <dt className="font-semibold text-slate-700">선택 항목</dt>
                                                 <dd>직함</dd>
                                                 <dt className="font-semibold text-slate-700">보유 기간</dt>
-                                                <dd>문의일로부터 1년</dd>
+                                                <dd>문의일로부터 3년</dd>
                                             </dl>
                                             <p>
                                                 동의하지 않으실 수 있으며, 이 경우 양식으로는 문의를 보낼 수 없습니다. 전화(070-4144-7837)나
