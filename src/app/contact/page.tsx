@@ -94,6 +94,7 @@ export default function ContactPage() {
                                         <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2 transition-colors group-focus-within:text-slate-900">성함 *</label>
                                         <input
                                             name="name"
+                                            maxLength={80}
                                             type="text"
                                             required
                                             placeholder="이름을 입력해 주세요"
@@ -106,6 +107,7 @@ export default function ContactPage() {
                                             <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2 transition-colors group-focus-within:text-slate-900">회사명 *</label>
                                             <input
                                                 name="companyName"
+                                                maxLength={120}
                                                 type="text"
                                                 required
                                                 placeholder="기업 또는 기관명"
@@ -116,6 +118,7 @@ export default function ContactPage() {
                                             <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2 transition-colors group-focus-within:text-slate-900">직함</label>
                                             <input
                                                 name="jobTitle"
+                                                maxLength={120}
                                                 type="text"
                                                 placeholder="직위/직책 (선택 사항)"
                                                 className="w-full bg-transparent border-b border-slate-200 py-3 text-lg text-slate-900 focus:outline-none focus:border-slate-900 transition-all placeholder:text-slate-200 font-medium"
@@ -128,6 +131,7 @@ export default function ContactPage() {
                                             <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1 transition-colors group-focus-within:text-slate-900">이메일 주소 *</label>
                                             <input
                                                 name="email"
+                                                maxLength={200}
                                                 type="email"
                                                 required
                                                 placeholder="example@email.com"
@@ -138,6 +142,7 @@ export default function ContactPage() {
                                             <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1 transition-colors group-focus-within:text-slate-900">연락처 *</label>
                                             <input
                                                 name="telephone"
+                                                maxLength={80}
                                                 type="tel"
                                                 required
                                                 placeholder="010-0000-0000"
@@ -194,6 +199,7 @@ export default function ContactPage() {
                                         <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1 transition-colors group-focus-within:text-slate-900">상세 내용 *</label>
                                         <textarea
                                             name="message"
+                                            maxLength={5000}
                                             rows={1}
                                             required
                                             placeholder="프로젝트 규모, 일정 또는 궁금하신 사항을 자유롭게 적어주세요."
